@@ -422,7 +422,9 @@ old_vdm_amyuni = '''    #[inline]
             .iter()
             .any(|s| windows::is_device_name(s, name))
     }
-}'''
+
+    #[cfg(test)]
+    mod tests {'''
 
 new_vdm_amyuni = '''    #[inline]
     pub fn is_my_display(name: &str) -> bool {
@@ -579,7 +581,9 @@ new_vdm_amyuni = '''    #[inline]
 
         Ok(vdev)
     }
-}'''
+
+    #[cfg(test)]
+    mod tests {'''
 
 assert t.count(old_vdm_amyuni) == 1, f"{VDM}: expected 1 match for is_my_display end, got {t.count(old_vdm_amyuni)}"
 t = t.replace(old_vdm_amyuni, new_vdm_amyuni)
